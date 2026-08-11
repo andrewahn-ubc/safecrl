@@ -1,0 +1,6 @@
+[ppo_replay]
+capacity = 20000
+replay_batch_size = 256
+policy_kl_coef = 1.0
+value_coef = 0.5
+

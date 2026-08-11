@@ -1,0 +1,7 @@
+[online_safe_ewc]
+lambda_ewc = 10.0
+fisher_decay = 0.90
+fisher_samples = 4096
+consolidation_interval_steps = 40000
+beta_safe = 1.0
+

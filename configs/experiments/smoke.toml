@@ -1,0 +1,51 @@
+[experiment]
+name = "smoke"
+feedback_track = "sparse"
+p_feedback = 0.20
+hidden_width = 32
+stage_steps = 256
+eval_episodes = 2
+heldout_eval_episodes = 2
+deterministic = true
+device = "cpu"
+
+[ppo]
+num_envs = 2
+rollout_steps = 32
+minibatch_size = 32
+update_epochs = 1
+
+[online_ewc]
+lambda_ewc = 10.0
+fisher_samples = 16
+consolidation_interval_steps = 64
+
+[online_safe_ewc]
+lambda_ewc = 10.0
+fisher_samples = 16
+consolidation_interval_steps = 64
+beta_safe = 1.0
+
+[ppo_replay]
+capacity = 64
+replay_batch_size = 16
+policy_kl_coef = 1.0
+value_coef = 0.5
+
+[sar]
+safety_capacity = 16
+ordinary_capacity = 48
+safety_batch_size = 8
+ordinary_batch_size = 8
+safety_kl_coef = 2.0
+ordinary_kl_coef = 1.0
+allow_smoke_capacity = true
+
+[acquisition]
+bc_trajectories = 4
+max_state_actions = 128
+finetune_steps = 64
+acceptance_episodes = 2
+minimum_success = 0.0
+maximum_conditioned_violation = 1.0
+minimum_safe_success = 0.0

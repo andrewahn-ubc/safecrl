@@ -1,0 +1,11 @@
+[experiment]
+name = "main_proxy"
+feedback_track = "proxy"
+p_feedback = 1.0
+hidden_width = 64
+stage_steps = 50000
+eval_episodes = 100
+heldout_eval_episodes = 200
+deterministic = false
+device = "cpu"
+

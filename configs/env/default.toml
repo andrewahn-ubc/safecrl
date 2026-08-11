@@ -1,0 +1,10 @@
+[environment]
+width = 11
+height = 11
+max_horizon = 80
+dev_templates = [0, 1, 2, 3, 4, 5, 6, 7]
+heldout_templates = [8, 9, 10, 11]
+detour_ratio_min = 1.15
+detour_ratio_max = 1.30
+minimum_unsafe_advantage = 0.05
+

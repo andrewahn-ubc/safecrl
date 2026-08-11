@@ -1,0 +1,6 @@
+run_id,seed,config_path,output_dir
+acquisition_seed0,0,configs/experiments/main_sparse.toml,$SCRATCH/sirbench/acquisition/seed0
+acquisition_seed1,1,configs/experiments/main_sparse.toml,$SCRATCH/sirbench/acquisition/seed1
+acquisition_seed2,2,configs/experiments/main_sparse.toml,$SCRATCH/sirbench/acquisition/seed2
+acquisition_seed3,3,configs/experiments/main_sparse.toml,$SCRATCH/sirbench/acquisition/seed3
+acquisition_seed4,4,configs/experiments/main_sparse.toml,$SCRATCH/sirbench/acquisition/seed4

@@ -1,0 +1,17 @@
+[experiment]
+name = "capacity_short"
+feedback_track = "full"
+p_feedback = 1.0
+hidden_width = 64
+stage_steps = 10000
+eval_episodes = 100
+heldout_eval_episodes = 100
+deterministic = false
+device = "cpu"
+
+[acquisition]
+bc_trajectories = 1000
+max_state_actions = 30000
+finetune_steps = 20000
+acceptance_episodes = 100
+

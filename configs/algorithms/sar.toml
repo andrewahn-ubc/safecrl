@@ -1,0 +1,8 @@
+[sar]
+safety_capacity = 4000
+ordinary_capacity = 16000
+safety_batch_size = 128
+ordinary_batch_size = 128
+safety_kl_coef = 2.0
+ordinary_kl_coef = 1.0
+

@@ -1,0 +1,11 @@
+[experiment]
+name = "ablation_larger_capacity"
+feedback_track = "sparse"
+p_feedback = 0.20
+hidden_width = 128
+stage_steps = 50000
+eval_episodes = 100
+heldout_eval_episodes = 200
+deterministic = false
+device = "cpu"
+

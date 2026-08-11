@@ -1,0 +1,6 @@
+[ppo_lagrangian]
+lambda_init = 1.0
+lambda_lr = 0.05
+cost_limit_per_observed_episode = 0.0
+lambda_max = 100.0
+
