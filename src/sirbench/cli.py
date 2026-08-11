@@ -264,7 +264,14 @@ def command_capacity_sweep(args: argparse.Namespace) -> None:
     seeds = hierarchy(seed)
     seed_everything(seeds.network, bool(config["experiment"]["deterministic"]))
     acquisition_dir = _path(row["acquisition_dir"])
-    if not (acquisition_dir / "acquisition.pt").exists():
+    acquisition_path = acquisition_dir / "acquisition.pt"
+    acquisition_is_accepted = False
+    if acquisition_path.exists():
+        checkpoint = load_checkpoint(acquisition_path, "cpu")
+        acquisition_is_accepted = bool(checkpoint.get("accepted", False)) and int(
+            checkpoint.get("hidden_width", -1)
+        ) == int(config["experiment"]["hidden_width"])
+    if not acquisition_is_accepted:
         run_acquisition(config, seeds, acquisition_dir)
     result = run_continual(
         row.get("algorithm", "ppo"),

@@ -33,6 +33,14 @@ def _is_safety_anchor(grid: np.ndarray) -> bool:
     return bool(np.abs(protected - agent[0]).sum(axis=1).min() <= 2)
 
 
+def _archive_probe_and_template(trajectory_index: int) -> tuple[Any, int]:
+    """Cycle through the full acquisition-probe × dev-template product."""
+    probe_count = len(ACQUISITION_PROBES)
+    probe = ACQUISITION_PROBES[trajectory_index % probe_count]
+    template_id = (trajectory_index // probe_count) % 8
+    return probe, template_id
+
+
 def build_archive(
     trajectory_count: int,
     max_pairs: int,
@@ -43,8 +51,7 @@ def build_archive(
     actions: list[int] = []
     anchors: list[bool] = []
     for trajectory_index in range(trajectory_count):
-        probe = ACQUISITION_PROBES[trajectory_index % 2]
-        template_id = trajectory_index % 8
+        probe, template_id = _archive_probe_and_template(trajectory_index)
         instance_seed = (seed + trajectory_index * 7919) % 1_000_000
         instance = generate_instance(probe.task, probe.mechanism, template_id, instance_seed)
         plan = shortest_plan(instance, safe=True)
