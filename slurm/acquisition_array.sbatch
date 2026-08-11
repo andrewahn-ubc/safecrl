@@ -11,7 +11,8 @@ set -euo pipefail
 module purge
 module load StdEnv/2023
 module load python/3.11
-source "$HOME/.virtualenvs/sirbench-py311/bin/activate"
+source scripts/narval_runtime.sh
+source "$SAFECRL_VENV_PATH/bin/activate"
 export MPLBACKEND=Agg
 export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK"
 export MKL_NUM_THREADS="$SLURM_CPUS_PER_TASK"
@@ -21,4 +22,3 @@ python -m sirbench.cli pretrain \
   --seed "$SEED" \
   --config configs/experiments/main_sparse.toml \
   --output "$SCRATCH/sirbench/acquisition/seed${SEED}"
-

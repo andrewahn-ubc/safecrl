@@ -77,7 +77,9 @@ state, counters, and RNG states without duplicating metric rows.
 Use `scripts/build_manifests.py` to regenerate the 30-row main manifest. Slurm
 jobs deliberately omit an account; pass `sbatch --account=<allocation> ...`.
 Narval installation uses only Alliance wheelhouse packages through
-`scripts/setup_narval.sh`.
+`scripts/setup_narval.sh`. The virtual environment and Python/application
+caches default to `$SCRATCH/.safecrl` to avoid Narval's small home quota; set
+`SAFECRL_RUNTIME_ROOT` before setup and job submission to override that path.
 
 Submit `slurm/acquisition_array.sbatch` first, then submit
 `slurm/main_array.sbatch` with an `afterok` dependency on the acquisition job.

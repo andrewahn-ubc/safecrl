@@ -11,7 +11,7 @@ set -euo pipefail
 module purge
 module load StdEnv/2023
 module load python/3.11
-source "$HOME/.virtualenvs/sirbench-py311/bin/activate"
+source scripts/narval_runtime.sh
+source "$SAFECRL_VENV_PATH/bin/activate"
 export MPLBACKEND=Agg
 python -m sirbench.cli run-manifest --manifest configs/manifests/ablations.csv --index "$SLURM_ARRAY_TASK_ID" --resume
-
